@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import consolidationRedirects from "./lib/consolidation-redirects.json";
 
 const nextConfig: NextConfig = {
   async headers() {
@@ -263,6 +264,7 @@ const nextConfig: NextConfig = {
     }));
 
     return [
+      ...consolidationRedirects,
       ...businessRedirects,
       // Bhutan travel moved from business to travel category
       {
